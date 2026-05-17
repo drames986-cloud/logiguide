@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiGuide - Assistant logement social</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="brand-row">
+        <div class="logo-mark" aria-hidden="true">LG</div>
+        <div>
+          <p class="eyebrow">Assistant logement social</p>
+          <h1>LogiGuide</h1>
+        </div>
+      </div>
+      <p class="subtitle">Trouver, comprendre et réussir votre dossier HLM en toute confiance.</p>
+      <div class="hero-row">
+        <a href="#simulateur" class="btn-primary">Simuler l'APL</a>
+        <div class="stat-card" aria-label="People waiting for social housing">
+          <strong>2,9 millions</strong>
+          <span>de personnes attendent un logement social en France</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="presentation" class="section card">
+      <h2>Bienvenue sur LogiGuide</h2>
+      <p>LogiGuide vous accompagne dans vos démarches pour le logement social en France : informations HLM, simulateur APL, associations locales et guide pas à pas.</p>
+    </section>
+
+    <section id="chatbot" class="section card grid-two">
+      <div>
+        <h2>Chatbot logement social</h2>
+        <p>Posez vos questions sur le HLM, les plafonds, les démarches et les aides sociales.</p>
+        <div class="chat-window" id="chatWindow">
+          <div class="message bot">Bonjour ! Je suis LogiGuide, votre assistant logement social. Comment puis-je vous aider aujourd'hui ?</div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="Posez une question sur le logement social..." />
+          <button id="chatSend" class="btn-secondary">Envoyer</button>
+        </div>
+      </div>
+      <div class="chat-info">
+        <h3>Exemples de questions</h3>
+        <ul>
+          <li>Comment demander un logement social ?</li>
+          <li>Qui peut toucher l'APL ?</li>
+          <li>Quels documents pour un dossier HLM ?</li>
+          <li>Quelles associations peuvent aider ?</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="simulateur" class="section card grid-two">
+      <div>
+        <h2>Simulateur d'APL</h2>
+        <p>Estimez rapidement votre aide personnalisée en fonction de votre loyer et de vos revenus.</p>
+        <form id="aplForm" class="form-card">
+          <label for="loyer">Montant du loyer mensuel (€)</label>
+          <input type="number" id="loyer" min="0" step="10" placeholder="1200" required />
+
+          <label for="charges">Charges locatives mensuelles (€)</label>
+          <input type="number" id="charges" min="0" step="10" value="0" placeholder="100" />
+
+          <label for="revenu">Revenu net mensuel du foyer (€)</label>
+          <input type="number" id="revenu" min="0" step="50" placeholder="1500" required />
+
+          <label for="personnes">Nombre de personnes dans le foyer</label>
+          <input type="number" id="personnes" min="1" step="1" value="1" required />
+
+          <label for="enfants">Nombre d'enfants à charge</label>
+          <input type="number" id="enfants" min="0" step="1" value="0" />
+
+          <label for="situation">Situation familiale</label>
+          <select id="situation" required>
+            <option value="celibataire">Célibataire</option>
+            <option value="couple">Couple sans enfant</option>
+            <option value="famille">Couple avec enfants</option>
+            <option value="monoparental">Monoparental</option>
+          </select>
+
+          <label for="zone">Zone géographique</label>
+          <select id="zone" required>
+            <option value="1">Zone 1 - Paris et Île-de-France</option>
+            <option value="2">Zone 2 - Grandes agglomérations</option>
+            <option value="3">Zone 3 - Reste du territoire</option>
+          </select>
+
+          <button type="submit" class="btn-primary">Calculer l'APL</button>
+        </form>
+        <div id="aplResult" class="result-card">Entrez vos informations pour obtenir une estimation.</div>
+      </div>
+      <div class="apl-info">
+        <h3>Comment ça marche ?</h3>
+        <p>Cette estimation utilise un barème zoné et une participation du foyer calculée à partir des ressources. Elle se base sur les règles générales de l'APL : plafond de loyer, ressources et composition familiale.</p>
+        <p>Pour un montant définitif, rapprochez-vous de votre CAF avec votre dossier complet.</p>
+      </div>
+    </section>
+
+    <section id="documents" class="section card">
+      <div class="section-header">
+        <h2>Checklist interactive pour le dossier HLM</h2>
+        <p>Cochez les pièces que vous avez déjà rassemblées et suivez facilement l'avancement de votre dossier.</p>
+      </div>
+      <div class="checklist" id="checklist">
+        <label class="check-item"><input type="checkbox" value="id" /> Pièce d'identité</label>
+        <label class="check-item"><input type="checkbox" value="avis" /> Avis d'imposition</label>
+        <label class="check-item"><input type="checkbox" value="revenus" /> Justificatif de revenus</label>
+        <label class="check-item"><input type="checkbox" value="loyer" /> Quittance de loyer ou contrat de location</label>
+        <label class="check-item"><input type="checkbox" value="domicile" /> Justificatif de domicile</label>
+        <label class="check-item"><input type="checkbox" value="caf" /> Attestation CAF ou de prestation</label>
+        <label class="check-item"><input type="checkbox" value="formulaire" /> Formulaire de demande HLM rempli</label>
+      </div>
+      <div class="check-summary" id="checkSummary">0 sur 7 documents cochés</div>
+    </section>
+
+    <section id="associations" class="section card">
+      <h2>Associations et accompagnement national</h2>
+      <p>Trouvez les structures d'aide au logement social en France avec leurs coordonnées complètes.</p>
+      
+      <div class="search-box">
+        <input type="text" id="searchLocation" placeholder="Rechercher par ville ou code postal..." />
+        <button id="searchBtn" class="btn-secondary">Rechercher</button>
+      </div>
+
+      <div id="map" class="map-container"></div>
+
+      <div class="associations-list">
+        <h3>Organisations nationales d'aide au logement</h3>
+        <div class="org-grid" id="orgGrid"></div>
+      </div>
+    </section>
+
+    <section id="guide" class="section card">
+      <h2>Guide étape par étape pour constituer son dossier HLM</h2>
+      <ol class="guide-list">
+        <li><strong>1. Vérifier votre éligibilité</strong> : plafonds de ressources, situation familiale et besoins en logement.</li>
+        <li><strong>2. Réunir les pièces justificatives</strong> : pièces d'identité, avis d'imposition, justificatif de revenus, quittances de loyer, justificatif de domicile.</li>
+        <li><strong>3. Remplir le formulaire de demande</strong> : dossier unique HLM ou formulaire spécifique de votre commune.</li>
+        <li><strong>4. Déposer la demande</strong> : en ligne sur le site de votre mairie, de votre département ou auprès d'un bailleur social.</li>
+        <li><strong>5. Suivre votre dossier</strong> : conservez le numéro de dossier et relancez si besoin auprès du service logement.</li>
+      </ol>
+      <p>Astuce : notez bien toutes les dates d'envoi, conservez des copies et demandez un accompagnement si vous avez des doutes.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>LogiGuide - Votre guide pour le logement social en France.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
